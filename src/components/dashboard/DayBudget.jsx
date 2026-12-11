@@ -1,12 +1,12 @@
 import { Clock, Minus, Plus } from "lucide-react";
-import { useAreas } from "@/lib/AreasContext";
+import { useDrafts } from "@/lib/DraftContext";
 
 const STEP = 0.5;
 
 const formatHours = (value) => `${Number(value).toFixed(Number(value) % 1 === 0 ? 0 : 1)}h`;
 
 export default function DayBudget() {
-  const { areas, setHours } = useAreas();
+  const { areas, setHours } = useDrafts();
 
   const planned = areas.reduce((sum, area) => sum + (Number(area.hours) || 0), 0);
   const left = 24 - planned;

@@ -46,6 +46,9 @@ export function AreasProvider({ children }) {
       areas,
       loading,
       get: (key) => byKey.get(key) || ghostArea(key),
+      reload: async () => {
+        setRecords(await load());
+      },
       addArea: async ({ name, icon, color, hours = 1, blurb = "" }) => {
         const taken = new Set(records.map((r) => r.slug));
         const base = slugify(name);
