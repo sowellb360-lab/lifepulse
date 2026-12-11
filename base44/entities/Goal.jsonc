@@ -8,20 +8,7 @@
     },
     "category": {
       "type": "string",
-      "enum": [
-        "fitness",
-        "life",
-        "health",
-        "work",
-        "play"
-      ],
-      "enumColors": [
-        "pink",
-        "purple",
-        "green",
-        "yellow",
-        "blue"
-      ]
+      "description": "Slug of the area this goal belongs to"
     },
     "target_value": {
       "type": "number",

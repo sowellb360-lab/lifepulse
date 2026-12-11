@@ -8,20 +8,7 @@
     },
     "category": {
       "type": "string",
-      "enum": [
-        "fitness",
-        "life",
-        "health",
-        "work",
-        "play"
-      ],
-      "enumColors": [
-        "pink",
-        "purple",
-        "green",
-        "yellow",
-        "blue"
-      ]
+      "description": "Slug of the area this habit belongs to"
     },
     "checkins": {
       "type": "array",

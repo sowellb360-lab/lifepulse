@@ -4,20 +4,7 @@
   "properties": {
     "category": {
       "type": "string",
-      "enum": [
-        "fitness",
-        "life",
-        "health",
-        "work",
-        "play"
-      ],
-      "enumColors": [
-        "pink",
-        "purple",
-        "green",
-        "yellow",
-        "blue"
-      ]
+      "description": "Slug of the area this entry belongs to"
     },
     "metric": {
       "type": "string",

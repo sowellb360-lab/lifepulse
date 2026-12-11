@@ -8,21 +8,7 @@
     },
     "category": {
       "type": "string",
-      "enum": [
-        "fitness",
-        "life",
-        "health",
-        "work",
-        "play"
-      ],
-      "enumColors": [
-        "pink",
-        "purple",
-        "green",
-        "yellow",
-        "blue"
-      ],
-      "description": "Which life area the task belongs to"
+      "description": "Slug of the area this task belongs to"
     },
     "status": {
       "type": "string",
