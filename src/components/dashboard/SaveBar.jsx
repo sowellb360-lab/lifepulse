@@ -13,7 +13,7 @@ export default function SaveBar() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border-2 border-border bg-white/85 px-4 py-3 shadow-sm backdrop-blur">
       <div className="flex min-w-0 items-center gap-2">
-        <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${pending ? "bg-[#FF9F1C]" : "bg-[#16A34A]"}`} />
+        <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${pending ? "bg-[#FFB020]" : "bg-[#22C55E]"}`} />
         <p className="text-sm font-extrabold">
           {saving
             ? "Saving…"

@@ -17,14 +17,14 @@ import {
 } from "lucide-react";
 
 export const PALETTE = {
-  pink: { color: "#FF3D77", soft: "#FFE6EE", ink: "#9D0B3C" },
-  purple: { color: "#8B5CF6", soft: "#EFE8FF", ink: "#4C1D95" },
-  green: { color: "#06B98A", soft: "#DCFBF1", ink: "#046B52" },
-  orange: { color: "#FF9F1C", soft: "#FFF1DA", ink: "#955200" },
-  blue: { color: "#22B8F0", soft: "#DDF3FE", ink: "#0B5C7A" },
-  rose: { color: "#F43F5E", soft: "#FFE4E9", ink: "#881337" },
-  teal: { color: "#14B8A6", soft: "#D8FAF6", ink: "#0F5F58" },
-  indigo: { color: "#6366F1", soft: "#E7E8FF", ink: "#312E81" },
+  pink: { color: "#FF4D9D", soft: "#FFE3F1", ink: "#A3005C" },
+  purple: { color: "#7C5CFF", soft: "#EDE8FF", ink: "#3B1E9E" },
+  green: { color: "#22C55E", soft: "#DCFCE7", ink: "#14532D" },
+  orange: { color: "#FFB020", soft: "#FFF3D6", ink: "#8A5200" },
+  blue: { color: "#1E90FF", soft: "#DCEBFF", ink: "#0B4A8F" },
+  rose: { color: "#FF5C7A", soft: "#FFE4EA", ink: "#8A1230" },
+  teal: { color: "#00C2A8", soft: "#D6FBF4", ink: "#05645A" },
+  indigo: { color: "#4F6BFF", soft: "#E4E9FF", ink: "#1E2C8F" },
 };
 
 export const COLOR_OPTIONS = Object.keys(PALETTE);

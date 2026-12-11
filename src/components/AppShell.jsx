@@ -21,7 +21,7 @@ export default function AppShell({ children }) {
       className={cn(
         "group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition-all",
         isActive(to)
-          ? "bg-white text-foreground shadow-md shadow-primary/10"
+          ? "bg-white text-foreground shadow-lg shadow-primary/20 ring-1 ring-white"
           : "text-muted-foreground hover:bg-white/60 hover:text-foreground"
       )}
     >
@@ -38,14 +38,18 @@ export default function AppShell({ children }) {
   return (
     <div className="min-h-screen">
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="float-slow absolute -left-24 top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
-        <div className="float-slow absolute -right-20 top-1/3 h-80 w-80 rounded-full bg-[#FF3D77]/20 blur-3xl" />
+        <div className="aero-sun absolute -right-16 -top-24 h-80 w-80 rounded-full" />
+        <span className="aero-bubble float-slow absolute left-[6%] top-[10%] h-24 w-24" />
+        <span className="aero-bubble float-slow absolute right-[12%] top-[24%] h-16 w-16 [animation-delay:-3s]" />
+        <span className="aero-bubble float-slow absolute left-[44%] top-[4%] h-10 w-10 [animation-delay:-5s]" />
+        <span className="aero-bubble float-slow absolute bottom-[18%] left-[22%] h-20 w-20 [animation-delay:-7s]" />
+        <span className="aero-bubble float-slow absolute bottom-[10%] right-[26%] h-12 w-12 [animation-delay:-2s]" />
       </div>
 
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col gap-6 border-r-2 border-border bg-white/60 p-6 backdrop-blur-xl md:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col gap-6 border-r-2 border-white/80 bg-white/55 p-6 shadow-[0_0_50px_-14px_rgba(3,88,150,0.4)] backdrop-blur-xl md:flex">
         <Link to="/" className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary via-[#FF3D77] to-[#FF9F1C] font-heading text-xl font-extrabold text-white shadow-lg shadow-primary/30">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#00A6FB] via-[#00D4FF] to-[#7BE495] font-heading text-xl font-extrabold text-white shadow-lg shadow-primary/30">
             O
           </span>
           <span>
@@ -73,7 +77,7 @@ export default function AppShell({ children }) {
           )}
         </nav>
 
-        <div className="rounded-3xl bg-white p-3 shadow-sm">
+        <div className="rounded-3xl border-2 border-white/80 bg-white/80 p-3 shadow-sm">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary font-heading font-extrabold text-primary">
               {initial}
@@ -95,10 +99,10 @@ export default function AppShell({ children }) {
       </aside>
 
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 border-b-2 border-border bg-white/80 backdrop-blur-xl md:hidden">
+      <div className="sticky top-0 z-30 border-b-2 border-white/80 bg-white/70 backdrop-blur-xl md:hidden">
         <div className="flex items-center justify-between px-4 py-3">
           <Link to="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-[#FF3D77] to-[#FF9F1C] font-heading text-base font-extrabold text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#00A6FB] via-[#00D4FF] to-[#7BE495] font-heading text-base font-extrabold text-white">
               O
             </span>
             <span className="font-heading text-lg font-extrabold">Orbit</span>

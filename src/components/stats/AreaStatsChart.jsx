@@ -3,9 +3,9 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { lastNDays } from "@/lib/habits";
 
 const SERIES = [
-  { key: "todo", name: "To do", color: "#8B5CF6" },
-  { key: "done", name: "Done", color: "#06B98A" },
-  { key: "checkins", name: "Check-ins (7d)", color: "#FF9F1C" },
+  { key: "todo", name: "To do", color: "#1E90FF" },
+  { key: "done", name: "Done", color: "#22C55E" },
+  { key: "checkins", name: "Check-ins (7d)", color: "#00C2A8" },
 ];
 
 function AreaTooltip({ active, payload, label }) {

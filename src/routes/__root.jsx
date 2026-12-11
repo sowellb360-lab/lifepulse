@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Orbit — your life dashboard" },
       { name: "description", content: "One bubbly dashboard for fitness, life, health, work and play." },
-      { name: "theme-color", content: "#FFF7F2" },
+      { name: "theme-color", content: "#7FD4FF" },
     ],
     // No icon link: the platform adds the app's logo when serving.
     links: [

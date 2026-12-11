@@ -60,7 +60,7 @@ export default function DashboardContent({ goals = [] }) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="chip bg-[#FFF1DA] text-[#955200]">
+          <span className="chip bg-[#FFF3D6] text-[#8A5200]">
             <Flame className="h-3.5 w-3.5" strokeWidth={2.8} /> {streakDays} day streak
           </span>
           <span className="chip bg-secondary text-secondary-foreground">
