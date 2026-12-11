@@ -63,14 +63,21 @@ function CategoryPage() {
 
   return (
     <div className="space-y-6">
-      <header
-        className="pop-in relative overflow-hidden rounded-[32px] border-2 p-6 md:p-8"
-        style={{ backgroundColor: category.soft, borderColor: `${category.color}33` }}
-      >
+      <header className="pop-in relative overflow-hidden rounded-[32px] border-2 border-white/85 bg-white/55 p-6 shadow-[0_26px_50px_-28px_rgba(3,88,150,0.5)] backdrop-blur-xl md:p-8">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `linear-gradient(135deg, ${category.soft}dd 0%, #ffffffaa 52%, ${category.soft}cc 100%)`,
+          }}
+        />
         <div
           className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full opacity-30 blur-3xl"
           style={{ backgroundColor: category.color }}
         />
+        <span className="aero-bubble float-slow pointer-events-none absolute -right-6 top-5 h-24 w-24 opacity-80" />
+        <span className="aero-bubble float-slow pointer-events-none absolute -bottom-10 right-24 h-16 w-16 opacity-70 [animation-delay:-3s]" />
+        <span className="aero-bubble float-slow pointer-events-none absolute -top-8 left-1/3 h-12 w-12 opacity-60 [animation-delay:-5s]" />
+        <span className="aero-bubble float-slow pointer-events-none absolute bottom-3 left-6 h-8 w-8 opacity-70 [animation-delay:-7s]" />
         <div className="relative flex flex-wrap items-start justify-between gap-5">
           <div className="flex items-start gap-4">
             <span
@@ -105,7 +112,10 @@ function CategoryPage() {
               { label: "goals", value: `${avgGoal}%` },
               { label: "streak", value: bestStreak },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-2xl bg-white/80 px-3 py-2 text-center">
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-white/80 bg-white/65 px-3 py-2 text-center shadow-sm backdrop-blur-sm"
+              >
                 <p className="font-heading text-xl font-extrabold leading-none" style={{ color: category.ink }}>
                   {stat.value}
                 </p>
