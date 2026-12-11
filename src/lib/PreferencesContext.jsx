@@ -1,12 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { DEFAULT_PREFS, applyPrefs, readPrefs, writePrefs } from "@/lib/preferences";
+import { playSound, setSoundsEnabled } from "@/lib/sounds";
 
 const PreferencesContext = createContext(null);
 
 /**
- * The visitor's look (dark mode, text size, text colour). Saved per account in
- * this browser and applied to the document root, so every page follows it.
+ * The visitor's look and sound (dark mode, text size, text colour, effects).
+ * Saved per account in this browser and applied to the document root.
  */
 export function PreferencesProvider({ children }) {
   const { user } = useAuth();
@@ -20,6 +21,23 @@ export function PreferencesProvider({ children }) {
     setPrefsState(stored);
     applyPrefs(stored);
   }, [userId]);
+
+  useEffect(() => {
+    setSoundsEnabled(prefs.sounds !== false);
+  }, [prefs.sounds]);
+
+  // One soft pop for every tap on a button or link.
+  useEffect(() => {
+    const onClick = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const control = target?.closest("button, a, [role='button']");
+      if (!control || control.hasAttribute("data-no-sound")) return;
+      if (control.getAttribute("aria-label") === "Move") return;
+      playSound("tap");
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   const setPrefs = useCallback(
     (patch) => {
@@ -39,6 +57,7 @@ export function PreferencesProvider({ children }) {
       dark: !!prefs.dark,
       fontScale: prefs.fontScale,
       textColor: prefs.textColor,
+      sounds: prefs.sounds !== false,
       setPrefs,
       reset,
     }),

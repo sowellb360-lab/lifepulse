@@ -290,3 +290,37 @@
 .dark .border-white\/80 { border-color: hsl(var(--border) / 0.8); }
 .dark .border-white\/85 { border-color: hsl(var(--border) / 0.85); }
 .dark .ring-white { --tw-ring-color: hsl(var(--border)); }
+
+/* ---------- Playful motion ---------- */
+
+button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.page-enter {
+  animation: page-enter 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+.drift-slow {
+  animation: drift 13s ease-in-out infinite;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -26px, 0) scale(1.09);
+  }
+}

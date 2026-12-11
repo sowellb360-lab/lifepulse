@@ -40,6 +40,10 @@ export default function AppShell({ children }) {
         <span className="aero-bubble float-slow absolute left-[44%] top-[4%] h-10 w-10 [animation-delay:-5s]" />
         <span className="aero-bubble float-slow absolute bottom-[18%] left-[22%] h-20 w-20 [animation-delay:-7s]" />
         <span className="aero-bubble float-slow absolute bottom-[10%] right-[26%] h-12 w-12 [animation-delay:-2s]" />
+        <span className="aero-bubble drift-slow absolute left-[30%] top-[46%] h-8 w-8 opacity-70" />
+        <span className="aero-bubble drift-slow absolute right-[8%] bottom-[40%] h-14 w-14 opacity-60 [animation-delay:-4s]" />
+        <span className="aero-bubble drift-slow absolute left-[62%] top-[22%] h-6 w-6 opacity-80 [animation-delay:-8s]" />
+        <span className="aero-bubble drift-slow absolute left-[12%] bottom-[30%] h-10 w-10 opacity-50 [animation-delay:-6s]" />
       </div>
 
       {/* Desktop sidebar */}
@@ -167,7 +171,10 @@ export default function AppShell({ children }) {
       </div>
 
       <main className="min-w-0 md:pl-72">
-        <div className="mx-auto w-full min-w-0 max-w-6xl overflow-x-hidden px-4 pb-16 pt-6 md:px-8 md:pt-10">
+        <div
+          key={pathname}
+          className="page-enter mx-auto w-full min-w-0 max-w-6xl overflow-x-hidden px-4 pb-16 pt-6 md:px-8 md:pt-10"
+        >
           {children}
         </div>
       </main>

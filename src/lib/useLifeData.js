@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { dayKey } from "@/lib/habits";
+import { burst, celebrate } from "@/lib/celebrate";
+import { playSound } from "@/lib/sounds";
 
 const items = (page) => (Array.isArray(page) ? page : page?.items ?? []);
 
@@ -42,12 +44,19 @@ export function useLifeData() {
       ...(due_date ? { due_date } : {}),
     });
     patch("tasks", (list) => [created, ...list]);
+    playSound("add");
   };
 
   const toggleTask = async (task) => {
     const status = task.status === "done" ? "todo" : "done";
     await base44.entities.Task.update(task.id, { status });
     patch("tasks", (list) => list.map((item) => (item.id === task.id ? { ...item, status } : item)));
+    if (status === "done") {
+      playSound("complete");
+      burst();
+    } else {
+      playSound("tap");
+    }
   };
 
   const deleteTask = async (task) => {
@@ -58,6 +67,7 @@ export function useLifeData() {
   const addGoal = async (goal) => {
     const created = await base44.entities.Goal.create({ current_value: 0, status: "active", ...goal });
     patch("goals", (list) => [created, ...list]);
+    playSound("add");
   };
 
   const setGoalValue = async (goal, value) => {
@@ -67,6 +77,12 @@ export function useLifeData() {
     patch("goals", (list) =>
       list.map((item) => (item.id === goal.id ? { ...item, current_value: clamped, status } : item))
     );
+    if (status === "done" && goal.status !== "done") {
+      playSound("celebrate");
+      celebrate();
+    } else {
+      playSound("tap");
+    }
   };
 
   const deleteGoal = async (goal) => {
@@ -77,6 +93,7 @@ export function useLifeData() {
   const addHabit = async (habit) => {
     const created = await base44.entities.Habit.create({ checkins: [], ...habit });
     patch("habits", (list) => [created, ...list]);
+    playSound("add");
   };
 
   const toggleHabitDay = async (habit, day = dayKey()) => {

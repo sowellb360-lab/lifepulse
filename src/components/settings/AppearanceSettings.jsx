@@ -1,12 +1,13 @@
-import { Check, Moon, Palette, RotateCcw, Sun, Type } from "lucide-react";
+import { Check, Moon, Palette, RotateCcw, Sun, Type, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { usePreferences } from "@/lib/PreferencesContext";
 import { FONT_SCALES, TEXT_COLORS } from "@/lib/preferences";
+import { playSound } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
 
 export default function AppearanceSettings() {
-  const { dark, fontScale, textColor, setPrefs, reset } = usePreferences();
+  const { dark, fontScale, textColor, sounds, setPrefs, reset } = usePreferences();
 
   return (
     <div className="space-y-4">
@@ -24,6 +25,37 @@ export default function AppearanceSettings() {
             </div>
           </div>
           <Switch checked={dark} onCheckedChange={(value) => setPrefs({ dark: value })} aria-label="Dark mode" />
+        </div>
+      </section>
+
+      <section className="bubbly-card p-5 md:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
+              <Volume2 className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="font-heading text-lg font-extrabold leading-tight">Sound effects</h2>
+              <p className="mt-0.5 max-w-sm text-sm font-semibold text-muted-foreground">
+                Bubbly pops when you tap, add or finish something. Free sounds from Mixkit.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => playSound("complete")}
+              className="rounded-xl border-2 font-extrabold"
+            >
+              Test
+            </Button>
+            <Switch
+              checked={sounds}
+              onCheckedChange={(value) => setPrefs({ sounds: value })}
+              aria-label="Sound effects"
+            />
+          </div>
         </div>
       </section>
 

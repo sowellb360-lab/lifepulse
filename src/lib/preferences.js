@@ -15,7 +15,7 @@ export const TEXT_COLORS = [
   { key: "ocean", label: "Ocean", light: "200 85% 22%", dark: "195 95% 88%" },
 ];
 
-export const DEFAULT_PREFS = { dark: false, fontScale: 1, textColor: "default" };
+export const DEFAULT_PREFS = { dark: false, fontScale: 1, textColor: "default", sounds: true };
 
 const storageKey = (userId) => `orbit:prefs:${userId || "guest"}`;
 

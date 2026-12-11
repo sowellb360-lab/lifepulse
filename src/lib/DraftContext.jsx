@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { dayKey } from "@/lib/habits";
+import { burst } from "@/lib/celebrate";
+import { playSound } from "@/lib/sounds";
 
 const DraftContext = createContext(null);
 
@@ -47,10 +49,15 @@ export function DraftProvider({ tasks = [], habits = [], areas = [], reload, rel
       ...prev,
       { id: `draft-${Date.now()}-${prev.length}`, title, category, priority, status: "todo", __draft: true },
     ]);
+    playSound("add");
   }, []);
 
   const toggleTask = useCallback((task) => {
     const status = task.status === "done" ? "todo" : "done";
+    if (status === "done") {
+      playSound("complete");
+      burst();
+    }
     if (task.__draft) {
       setNewTasks((prev) => prev.map((item) => (item.id === task.id ? { ...item, status } : item)));
       return;
