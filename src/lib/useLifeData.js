@@ -27,65 +27,72 @@ export function useLifeData() {
     reload();
   }, [reload]);
 
+  // Edits patch the list in memory instead of re-reading every entity,
+  // which keeps us far away from the entity_list rate limit.
+  const patch = useCallback((key, updater) => {
+    setData((prev) => ({ ...prev, [key]: updater(prev[key]) }));
+  }, []);
+
   const addTask = async ({ title, category = "life", priority = "medium" }) => {
-    await base44.entities.Task.create({ title, category, priority, status: "todo" });
-    await reload();
+    const created = await base44.entities.Task.create({ title, category, priority, status: "todo" });
+    patch("tasks", (list) => [created, ...list]);
   };
 
   const toggleTask = async (task) => {
-    await base44.entities.Task.update(task.id, { status: task.status === "done" ? "todo" : "done" });
-    await reload();
+    const status = task.status === "done" ? "todo" : "done";
+    await base44.entities.Task.update(task.id, { status });
+    patch("tasks", (list) => list.map((item) => (item.id === task.id ? { ...item, status } : item)));
   };
 
   const deleteTask = async (task) => {
     await base44.entities.Task.delete(task.id);
-    await reload();
+    patch("tasks", (list) => list.filter((item) => item.id !== task.id));
   };
 
   const addGoal = async (goal) => {
-    await base44.entities.Goal.create({ current_value: 0, status: "active", ...goal });
-    await reload();
+    const created = await base44.entities.Goal.create({ current_value: 0, status: "active", ...goal });
+    patch("goals", (list) => [created, ...list]);
   };
 
   const setGoalValue = async (goal, value) => {
     const clamped = Math.max(0, value);
-    await base44.entities.Goal.update(goal.id, {
-      current_value: clamped,
-      status: clamped >= Number(goal.target_value) ? "done" : "active",
-    });
-    await reload();
+    const status = clamped >= Number(goal.target_value) ? "done" : "active";
+    await base44.entities.Goal.update(goal.id, { current_value: clamped, status });
+    patch("goals", (list) =>
+      list.map((item) => (item.id === goal.id ? { ...item, current_value: clamped, status } : item))
+    );
   };
 
   const deleteGoal = async (goal) => {
     await base44.entities.Goal.delete(goal.id);
-    await reload();
+    patch("goals", (list) => list.filter((item) => item.id !== goal.id));
   };
 
   const addHabit = async (habit) => {
-    await base44.entities.Habit.create({ checkins: [], ...habit });
-    await reload();
+    const created = await base44.entities.Habit.create({ checkins: [], ...habit });
+    patch("habits", (list) => [created, ...list]);
   };
 
   const toggleHabitDay = async (habit, day = dayKey()) => {
     const checkins = habit.checkins || [];
     const next = checkins.includes(day) ? checkins.filter((d) => d !== day) : [...checkins, day];
     await base44.entities.Habit.update(habit.id, { checkins: next });
-    await reload();
+    patch("habits", (list) => list.map((item) => (item.id === habit.id ? { ...item, checkins: next } : item)));
   };
 
   const deleteHabit = async (habit) => {
     await base44.entities.Habit.delete(habit.id);
-    await reload();
+    patch("habits", (list) => list.filter((item) => item.id !== habit.id));
   };
 
   const addLog = async (entry) => {
-    await base44.entities.LogEntry.create({ entry_date: dayKey(), ...entry });
-    await reload();
+    const created = await base44.entities.LogEntry.create({ entry_date: dayKey(), ...entry });
+    patch("logs", (list) => [created, ...list]);
   };
 
   const deleteLog = async (entry) => {
     await base44.entities.LogEntry.delete(entry.id);
-    await reload();
+    patch("logs", (list) => list.filter((item) => item.id !== entry.id));
   };
 
   return {
