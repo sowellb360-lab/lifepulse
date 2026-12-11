@@ -1,40 +1,82 @@
 import { useCallback, useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 import { dayKey } from "@/lib/habits";
 import { burst, celebrate } from "@/lib/celebrate";
 import { playSound } from "@/lib/sounds";
 
 const items = (page) => (Array.isArray(page) ? page : page?.items ?? []);
 
-export function useLifeData() {
-  const [data, setData] = useState({ tasks: [], goals: [], habits: [], logs: [], loading: true });
+const EMPTY = { tasks: [], goals: [], habits: [], logs: [] };
 
-  const reload = useCallback(async () => {
-    const [tasks, goals, habits, logs] = await Promise.all([
-      base44.entities.Task.list("-created_date", 300),
-      base44.entities.Goal.list("-created_date", 200),
-      base44.entities.Habit.list("-created_date", 200),
-      base44.entities.LogEntry.list("-entry_date", 200),
-    ]);
-    setData({
-      tasks: items(tasks),
-      goals: items(goals),
-      habits: items(habits),
-      logs: items(logs),
-      loading: false,
+// One shared copy of the data for the whole session: every page reads the same
+// store, so moving between dashboard, areas, stats and goals never re-reads the
+// entities (which is what used to trip the entity_list rate limit).
+let cache = null;
+let cacheOwner = null;
+let inflight = null;
+const listeners = new Set();
+
+function publish(next) {
+  cache = next;
+  listeners.forEach((listener) => listener(next));
+}
+
+function fetchAll(ownerId) {
+  if (inflight) return inflight;
+  inflight = Promise.all([
+    base44.entities.Task.list("-created_date", 300),
+    base44.entities.Goal.list("-created_date", 200),
+    base44.entities.Habit.list("-created_date", 200),
+    base44.entities.LogEntry.list("-entry_date", 200),
+  ])
+    .then(([tasks, goals, habits, logs]) => {
+      cacheOwner = ownerId;
+      publish({ tasks: items(tasks), goals: items(goals), habits: items(habits), logs: items(logs) });
+      return cache;
+    })
+    .finally(() => {
+      inflight = null;
     });
+  return inflight;
+}
+
+function patch(key, updater) {
+  if (!cache) return;
+  publish({ ...cache, [key]: updater(cache[key]) });
+}
+
+export function useLifeData() {
+  const { user } = useAuth();
+  const ownerId = user?.id ?? null;
+  const [data, setData] = useState(() => ({ ...(cache ?? EMPTY), loading: !cache }));
+
+  useEffect(() => {
+    const listener = (next) => setData({ ...(next ?? EMPTY), loading: false });
+    listeners.add(listener);
+    return () => {
+      listeners.delete(listener);
+    };
   }, []);
 
   useEffect(() => {
-    reload();
-  }, [reload]);
+    // Never show one person's data to another: a different signed-in user starts fresh.
+    if (cache && ownerId && cacheOwner !== ownerId) {
+      cache = null;
+      cacheOwner = null;
+    }
+    if (cache) {
+      setData({ ...cache, loading: false });
+      return;
+    }
+    fetchAll(ownerId).catch(() => setData((prev) => ({ ...prev, loading: false })));
+  }, [ownerId]);
 
-  // Edits patch the list in memory instead of re-reading every entity,
-  // which keeps us far away from the entity_list rate limit.
-  const patch = useCallback((key, updater) => {
-    setData((prev) => ({ ...prev, [key]: updater(prev[key]) }));
-  }, []);
+  const reload = useCallback(async () => {
+    await fetchAll(ownerId);
+  }, [ownerId]);
 
+  // Edits patch the shared store in memory instead of re-reading every entity.
   const addTask = async ({ title, category = "life", priority = "medium", due_date }) => {
     const created = await base44.entities.Task.create({
       title,
