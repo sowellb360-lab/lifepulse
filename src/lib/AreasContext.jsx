@@ -75,6 +75,17 @@ export function AreasProvider({ children }) {
         setRecords((prev) => prev.map((r) => (r.id === area.id ? { ...r, hours: next } : r)));
         await base44.entities.Area.update(area.id, { hours: next });
       },
+      // Drag-to-reorder: paint the new order right away, then store sort_order.
+      reorderAreas: async (ordered) => {
+        const ids = ordered.map((area) => area.id).filter(Boolean);
+        setRecords((prev) => {
+          const byId = new Map(prev.map((record) => [record.id, record]));
+          const moved = ids.map((id) => byId.get(id)).filter(Boolean);
+          const rest = prev.filter((record) => !ids.includes(record.id));
+          return [...moved, ...rest].map((record, index) => ({ ...record, sort_order: index }));
+        });
+        await base44.entities.Area.bulkUpdate(ids.map((id, index) => ({ id, sort_order: index })));
+      },
     };
   }, [areas, loading, load, records]);
 

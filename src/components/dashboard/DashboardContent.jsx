@@ -3,14 +3,13 @@ import { Flame } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { useDrafts } from "@/lib/DraftContext";
 import { bestStreak, dayKey, goalPercent, streak, todayLabel } from "@/lib/habits";
-import CategoryCard from "@/components/CategoryCard";
+import AreaGrid from "@/components/areas/AreaGrid";
 import TodayTasks from "@/components/dashboard/TodayTasks";
 import HabitStrip from "@/components/dashboard/HabitStrip";
 import GoalsInMotion from "@/components/dashboard/GoalsInMotion";
 import DayBudget from "@/components/dashboard/DayBudget";
 import SaveBar from "@/components/dashboard/SaveBar";
 import ClockPanel from "@/components/dashboard/ClockPanel";
-import NewAreaDialog from "@/components/areas/NewAreaDialog";
 
 export default function DashboardContent({ goals = [] }) {
   const { user } = useAuth();
@@ -69,15 +68,8 @@ export default function DashboardContent({ goals = [] }) {
         </div>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {areas.map((area, index) => (
-          <div key={area.key} className="pop-in" style={{ animationDelay: `${index * 60}ms` }}>
-            <CategoryCard category={area} {...statsByCategory[area.key]} />
-          </div>
-        ))}
-        <div className="pop-in">
-          <NewAreaDialog />
-        </div>
+      <section>
+        <AreaGrid areas={areas} statsByCategory={statsByCategory} />
       </section>
 
       <DayBudget />

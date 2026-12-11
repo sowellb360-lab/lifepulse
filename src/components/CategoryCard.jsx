@@ -3,7 +3,14 @@ import { ArrowUpRight } from "lucide-react";
 import ProgressRing from "@/components/ProgressRing";
 import AreaIcon from "@/components/AreaIcon";
 
-export default function CategoryCard({ category, openTasks = 0, doneTasks = 0, streakDays = 0, goalPct = 0 }) {
+export default function CategoryCard({
+  category,
+  openTasks = 0,
+  doneTasks = 0,
+  streakDays = 0,
+  goalPct = 0,
+  dragHandleProps,
+}) {
   const total = openTasks + doneTasks;
   const completion = total === 0 ? 0 : Math.round((doneTasks / total) * 100);
 
@@ -11,6 +18,7 @@ export default function CategoryCard({ category, openTasks = 0, doneTasks = 0, s
     <Link
       to="/category/$key"
       params={{ key: category.key }}
+      draggable={false}
       className="bubbly-card bubbly-lift group relative overflow-hidden p-5 text-left"
       style={{ backgroundColor: category.soft, borderColor: `${category.color}33` }}
     >
@@ -19,7 +27,18 @@ export default function CategoryCard({ category, openTasks = 0, doneTasks = 0, s
         style={{ backgroundColor: category.color }}
       />
       <div className="relative flex items-start justify-between gap-3">
-        <AreaIcon area={category} size="lg" className="transition-transform duration-300 group-hover:scale-110" />
+        <span
+          {...dragHandleProps}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+          }}
+          aria-label={`Move ${category.label}`}
+          title="Click and hold to move"
+          className="cursor-grab touch-none rounded-full transition-transform duration-300 hover:scale-110 active:cursor-grabbing"
+        >
+          <AreaIcon area={category} size="lg" />
+        </span>
         <ArrowUpRight
           className="h-5 w-5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
           style={{ color: category.ink }}
