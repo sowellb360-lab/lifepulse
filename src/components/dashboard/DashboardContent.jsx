@@ -9,6 +9,7 @@ import HabitStrip from "@/components/dashboard/HabitStrip";
 import GoalsInMotion from "@/components/dashboard/GoalsInMotion";
 import DayBudget from "@/components/dashboard/DayBudget";
 import SaveBar from "@/components/dashboard/SaveBar";
+import ClockPanel from "@/components/dashboard/ClockPanel";
 import NewAreaDialog from "@/components/areas/NewAreaDialog";
 
 export default function DashboardContent({ goals = [] }) {
@@ -41,6 +42,8 @@ export default function DashboardContent({ goals = [] }) {
   return (
     <div className="space-y-6">
       <SaveBar />
+
+      <ClockPanel goals={goals} />
 
       <header className="pop-in flex flex-wrap items-end justify-between gap-4">
         <div>
