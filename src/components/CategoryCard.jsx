@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import ProgressRing from "@/components/ProgressRing";
+import AreaIcon from "@/components/AreaIcon";
 
 export default function CategoryCard({ category, openTasks = 0, doneTasks = 0, streakDays = 0, goalPct = 0 }) {
-  const Icon = category.icon;
   const total = openTasks + doneTasks;
   const completion = total === 0 ? 0 : Math.round((doneTasks / total) * 100);
 
@@ -19,12 +19,7 @@ export default function CategoryCard({ category, openTasks = 0, doneTasks = 0, s
         style={{ backgroundColor: category.color }}
       />
       <div className="relative flex items-start justify-between gap-3">
-        <span
-          className="flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-lg"
-          style={{ backgroundColor: category.color, boxShadow: `0 12px 22px -12px ${category.color}` }}
-        >
-          <Icon className="h-6 w-6" strokeWidth={2.4} />
-        </span>
+        <AreaIcon area={category} size="lg" className="transition-transform duration-300 group-hover:scale-110" />
         <ArrowUpRight
           className="h-5 w-5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
           style={{ color: category.ink }}

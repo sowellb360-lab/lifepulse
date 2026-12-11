@@ -8,6 +8,7 @@ import TaskSection from "@/components/category/TaskSection";
 import GoalSection from "@/components/category/GoalSection";
 import HabitSection from "@/components/category/HabitSection";
 import LogSection from "@/components/category/LogSection";
+import AreaIcon from "@/components/AreaIcon";
 
 export const Route = createFileRoute("/_authed/category/$key")({
   component: CategoryPage,
@@ -48,7 +49,6 @@ function CategoryPage() {
     );
   }
 
-  const Icon = category.icon;
   const tasks = life.tasks.filter((t) => t.category === category.key);
   const goals = life.goals.filter((g) => g.category === category.key);
   const habits = life.habits.filter((h) => h.category === category.key);
@@ -80,12 +80,7 @@ function CategoryPage() {
         <span className="aero-bubble float-slow pointer-events-none absolute bottom-3 left-6 h-8 w-8 opacity-70 [animation-delay:-7s]" />
         <div className="relative flex flex-wrap items-start justify-between gap-5">
           <div className="flex items-start gap-4">
-            <span
-              className="flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg"
-              style={{ backgroundColor: category.color, boxShadow: `0 16px 26px -14px ${category.color}` }}
-            >
-              <Icon className="h-7 w-7" strokeWidth={2.4} />
-            </span>
+            <AreaIcon area={category} size="xl" className="float-slow" />
             <div>
               <h1
                 className="font-heading text-3xl font-extrabold leading-none md:text-4xl"

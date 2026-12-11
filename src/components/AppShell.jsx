@@ -3,6 +3,7 @@ import { BarChart3, LayoutGrid, LogOut } from "lucide-react";
 import { useAreas } from "@/lib/AreasContext";
 import { useAuth } from "@/lib/AuthContext";
 import { cn } from "@/lib/utils";
+import AreaIcon from "@/components/AreaIcon";
 
 export default function AppShell({ children }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -25,12 +26,7 @@ export default function AppShell({ children }) {
           : "text-muted-foreground hover:bg-white/60 hover:text-foreground"
       )}
     >
-      <span
-        className="flex h-8 w-8 items-center justify-center rounded-xl text-white transition-transform group-hover:scale-110"
-        style={{ backgroundColor: color }}
-      >
-        <Icon className="h-4 w-4" strokeWidth={2.6} />
-      </span>
+      <AreaIcon icon={Icon} color={color} size="sm" className="transition-transform group-hover:scale-110" />
       {label}
     </Link>
   );
