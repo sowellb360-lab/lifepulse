@@ -9,6 +9,7 @@ import GoalSection from "@/components/category/GoalSection";
 import HabitSection from "@/components/category/HabitSection";
 import LogSection from "@/components/category/LogSection";
 import AreaIcon from "@/components/AreaIcon";
+import { usePreferences } from "@/lib/PreferencesContext";
 
 export const Route = createFileRoute("/_authed/category/$key")({
   component: CategoryPage,
@@ -27,6 +28,8 @@ function CategoryPage() {
   const category = areas.find((area) => area.key === key);
   const life = useLifeData();
   const [tab, setTab] = useState("tasks");
+  const { dark } = usePreferences();
+  const ink = dark ? "#EAF7FF" : category?.ink;
 
   if (areasLoading) {
     return (
@@ -67,7 +70,9 @@ function CategoryPage() {
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            background: `linear-gradient(135deg, ${category.soft}dd 0%, #ffffffaa 52%, ${category.soft}cc 100%)`,
+            background: dark
+              ? `linear-gradient(135deg, ${category.color}55 0%, ${category.color}22 52%, ${category.color}44 100%)`
+              : `linear-gradient(135deg, ${category.soft}dd 0%, #ffffffaa 52%, ${category.soft}cc 100%)`,
           }}
         />
         <div
@@ -84,16 +89,19 @@ function CategoryPage() {
             <div>
               <h1
                 className="font-heading text-3xl font-extrabold leading-none md:text-4xl"
-                style={{ color: category.ink }}
+                style={{ color: ink }}
               >
                 {category.label}
               </h1>
               {category.blurb && (
-                <p className="mt-1.5 text-sm font-semibold" style={{ color: category.ink, opacity: 0.75 }}>
+                <p className="mt-1.5 text-sm font-semibold" style={{ color: ink, opacity: 0.75 }}>
                   {category.blurb}
                 </p>
               )}
-              <span className="chip mt-2" style={{ backgroundColor: "#fff", color: category.ink }}>
+              <span
+                className="chip mt-2"
+                style={{ backgroundColor: dark ? "rgba(255,255,255,0.12)" : "#fff", color: ink }}
+              >
                 <Clock className="h-3 w-3" strokeWidth={2.8} />
                 {Number(category.hours)}h a day
               </span>
@@ -111,10 +119,10 @@ function CategoryPage() {
                 key={stat.label}
                 className="rounded-2xl border border-white/80 bg-white/65 px-3 py-2 text-center shadow-sm backdrop-blur-sm"
               >
-                <p className="font-heading text-xl font-extrabold leading-none" style={{ color: category.ink }}>
+                <p className="font-heading text-xl font-extrabold leading-none" style={{ color: ink }}>
                   {stat.value}
                 </p>
-                <p className="mt-1 text-[10px] font-extrabold uppercase tracking-wider" style={{ color: category.ink, opacity: 0.6 }}>
+                <p className="mt-1 text-[10px] font-extrabold uppercase tracking-wider" style={{ color: ink, opacity: 0.6 }}>
                   {stat.label}
                 </p>
               </div>
@@ -135,7 +143,11 @@ function CategoryPage() {
               style={
                 active
                   ? { backgroundColor: category.color, borderColor: category.color, color: "#fff" }
-                  : { backgroundColor: "#fff", borderColor: "hsl(var(--border))", color: "#6b6480" }
+                  : {
+                      backgroundColor: dark ? "hsl(var(--card))" : "#fff",
+                      borderColor: "hsl(var(--border))",
+                      color: dark ? "hsl(var(--muted-foreground))" : "#6b6480",
+                    }
               }
             >
               {item.label}

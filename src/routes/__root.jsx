@@ -3,6 +3,7 @@ import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
+import { PreferencesProvider } from "@/lib/PreferencesContext";
 import { Base44Scripts } from "base44:document";
 import appCss from "@/index.css?url";
 
@@ -36,8 +37,10 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <AuthProvider>
-      <Outlet />
-      <Toaster />
+      <PreferencesProvider>
+        <Outlet />
+        <Toaster />
+      </PreferencesProvider>
     </AuthProvider>
   );
 }

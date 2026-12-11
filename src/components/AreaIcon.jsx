@@ -41,7 +41,7 @@ export default function AreaIcon({ area, icon, color, size = "md", className = "
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[20%] top-[14%] h-1/4 w-1/4 rounded-full bg-white/80 blur-[2px]"
+        className="pointer-events-none absolute left-[20%] top-[14%] h-1/4 w-1/4 rounded-full !bg-white/80 blur-[2px]"
       />
       <Icon
         className={`relative ${dims.icon}`}

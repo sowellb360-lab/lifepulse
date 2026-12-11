@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BarChart3, LayoutGrid, LogOut } from "lucide-react";
+import { BarChart3, LayoutGrid, LogOut, Settings } from "lucide-react";
 import { useAreas } from "@/lib/AreasContext";
 import { useAuth } from "@/lib/AuthContext";
 import { cn } from "@/lib/utils";
@@ -59,6 +59,7 @@ export default function AppShell({ children }) {
         <nav className="flex flex-1 flex-col gap-1.5 overflow-y-auto">
           {navLink({ to: "/", label: "Dashboard", Icon: LayoutGrid, color: "#7C3AED" })}
           {navLink({ to: "/stats", label: "Stats", Icon: BarChart3, color: "#22B8F0" })}
+          {navLink({ to: "/settings", label: "Settings", Icon: Settings, color: "#94A3B8" })}
           <p className="mt-4 px-3 text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground">
             Your areas
           </p>
@@ -135,6 +136,17 @@ export default function AppShell({ children }) {
             )}
           >
             Stats
+          </Link>
+          <Link
+            to="/settings"
+            className={cn(
+              "chip shrink-0 border-2",
+              isActive("/settings")
+                ? "border-primary bg-primary text-white"
+                : "border-border bg-white text-muted-foreground"
+            )}
+          >
+            Settings
           </Link>
           {areas.map((area) => (
             <Link
