@@ -1,0 +1,79 @@
+{
+  "name": "Habit",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The small repeated action"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "fitness",
+        "life",
+        "health",
+        "work",
+        "play"
+      ],
+      "enumColors": [
+        "pink",
+        "purple",
+        "green",
+        "yellow",
+        "blue"
+      ]
+    },
+    "checkins": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Dates the habit was completed, as YYYY-MM-DD"
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
