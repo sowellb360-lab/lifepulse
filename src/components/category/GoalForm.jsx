@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import CategorySelect from "@/components/CategorySelect";
+import { useAreas } from "@/lib/AreasContext";
 
-export default function GoalForm({ defaultCategory = "life", onSubmit, accent = "#7C3AED" }) {
+export default function GoalForm({ defaultCategory = "", onSubmit, accent = "#7C3AED" }) {
+  const { areas } = useAreas();
   const [title, setTitle] = useState("");
   const [target, setTarget] = useState("");
   const [unit, setUnit] = useState("");
@@ -14,7 +16,7 @@ export default function GoalForm({ defaultCategory = "life", onSubmit, accent = 
     if (!cleanTitle) return;
     onSubmit({
       title: cleanTitle,
-      category,
+      category: category || areas[0]?.key,
       target_value: Number(target) || 1,
       unit: unit.trim(),
     });

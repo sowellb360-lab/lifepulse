@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CATEGORIES, getCategory } from "@/lib/categories";
+import { Clock } from "lucide-react";
+import { useAreas } from "@/lib/AreasContext";
 import { dayKey, goalPercent, streak } from "@/lib/habits";
 import { useLifeData } from "@/lib/useLifeData";
 import TaskSection from "@/components/category/TaskSection";
@@ -21,9 +22,20 @@ const TABS = [
 
 function CategoryPage() {
   const { key } = Route.useParams();
-  const category = CATEGORIES.find((c) => c.key === key);
+  const { areas, loading: areasLoading } = useAreas();
+  const category = areas.find((area) => area.key === key);
   const life = useLifeData();
   const [tab, setTab] = useState("tasks");
+
+  if (areasLoading) {
+    return (
+      <div className="flex min-h-[40vh] items-center justify-center">
+        <span className="rounded-3xl bg-white/80 px-6 py-4 font-heading text-sm font-extrabold shadow-lg">
+          Loading your areas…
+        </span>
+      </div>
+    );
+  }
 
   if (!category) {
     return (
@@ -74,9 +86,15 @@ function CategoryPage() {
               >
                 {category.label}
               </h1>
-              <p className="mt-1.5 text-sm font-semibold" style={{ color: category.ink, opacity: 0.75 }}>
-                {category.blurb}
-              </p>
+              {category.blurb && (
+                <p className="mt-1.5 text-sm font-semibold" style={{ color: category.ink, opacity: 0.75 }}>
+                  {category.blurb}
+                </p>
+              )}
+              <span className="chip mt-2" style={{ backgroundColor: "#fff", color: category.ink }}>
+                <Clock className="h-3 w-3" strokeWidth={2.8} />
+                {Number(category.hours)}h a day
+              </span>
             </div>
           </div>
 

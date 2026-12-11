@@ -1,9 +1,10 @@
 import { Flame } from "lucide-react";
 import { dayKey, doneOn, lastNDays, streak, weekdayLetter } from "@/lib/habits";
-import { getCategory } from "@/lib/categories";
+import { useAreas } from "@/lib/AreasContext";
 import { cn } from "@/lib/utils";
 
 export default function HabitStrip({ habits = [], onToggleDay }) {
+  const { get } = useAreas();
   const days = lastNDays(7);
   const today = dayKey();
 
@@ -21,7 +22,7 @@ export default function HabitStrip({ habits = [], onToggleDay }) {
       ) : (
         <ul className="mt-4 space-y-3">
           {habits.map((habit) => {
-            const category = getCategory(habit.category);
+            const category = get(habit.category);
             const current = streak(habit);
             return (
               <li key={habit.id} className="rounded-2xl bg-white/70 p-3">

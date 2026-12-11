@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { getCategory } from "@/lib/categories";
+import { useAreas } from "@/lib/AreasContext";
 import { goalPercent } from "@/lib/habits";
 
 export default function GoalsInMotion({ goals = [] }) {
+  const { get } = useAreas();
   return (
     <section className="bubbly-card p-5 md:p-6">
       <div className="flex items-center justify-between">
@@ -17,14 +18,14 @@ export default function GoalsInMotion({ goals = [] }) {
       ) : (
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {goals.map((goal) => {
-            const category = getCategory(goal.category);
+            const category = get(goal.category);
             const pct = goalPercent(goal);
             return (
               <li key={goal.id} className="rounded-2xl bg-white/70 p-3.5">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="text-sm font-bold leading-snug">{goal.title}</p>
+                  <p className="min-w-0 text-sm font-bold leading-snug">{goal.title}</p>
                   <span
-                    className="chip shrink-0"
+                    className="chip max-w-[45%] shrink-0 truncate"
                     style={{ backgroundColor: category.soft, color: category.ink }}
                   >
                     {category.label}

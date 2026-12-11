@@ -32,17 +32,19 @@ export default function NewAreaDialog() {
     if (!clean || saving) return;
     setSaving(true);
     setError("");
+    let slug = "";
     try {
-      const slug = await addArea({ name: clean, icon, color, hours: Number(hours) || 0 });
-      setOpen(false);
-      setName("");
-      setHours("1");
-      navigate({ to: "/category/$key", params: { key: slug } });
+      slug = await addArea({ name: clean, icon, color, hours: Number(hours) || 0 });
     } catch (err) {
       setError("That area did not save. Try again in a moment.");
-    } finally {
-      setSaving(false);
     }
+    setSaving(false);
+    if (!slug) return;
+    setOpen(false);
+    setName("");
+    setHours("1");
+    // let the dialog close and the new area settle before moving pages
+    setTimeout(() => navigate({ to: "/category/$key", params: { key: slug } }), 0);
   };
 
   return (

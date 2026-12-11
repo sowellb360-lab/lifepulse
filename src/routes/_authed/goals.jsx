@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CATEGORIES } from "@/lib/categories";
+import { useAreas } from "@/lib/AreasContext";
 import { useLifeData } from "@/lib/useLifeData";
 import GoalForm from "@/components/category/GoalForm";
 import GoalRow from "@/components/category/GoalRow";
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/_authed/goals")({
 
 function GoalsPage() {
   const life = useLifeData();
+  const { areas } = useAreas();
   const [filter, setFilter] = useState("all");
 
   const goals = filter === "all" ? life.goals : life.goals.filter((g) => g.category === filter);
@@ -46,19 +47,19 @@ function GoalsPage() {
         >
           All areas
         </button>
-        {CATEGORIES.map((category) => (
+        {areas.map((area) => (
           <button
-            key={category.key}
+            key={area.key}
             type="button"
-            onClick={() => setFilter(category.key)}
+            onClick={() => setFilter(area.key)}
             className="chip border-2 px-4 py-2 text-[13px]"
             style={
-              filter === category.key
-                ? { backgroundColor: category.color, borderColor: category.color, color: "#fff" }
-                : { backgroundColor: "#fff", borderColor: category.color, color: category.ink }
+              filter === area.key
+                ? { backgroundColor: area.color, borderColor: area.color, color: "#fff" }
+                : { backgroundColor: "#fff", borderColor: area.color, color: area.ink }
             }
           >
-            {category.label}
+            {area.label}
           </button>
         ))}
       </div>

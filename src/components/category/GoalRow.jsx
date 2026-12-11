@@ -1,9 +1,10 @@
 import { goalPercent } from "@/lib/habits";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { getCategory } from "@/lib/categories";
+import { useAreas } from "@/lib/AreasContext";
 
 export default function GoalRow({ goal, onSetValue, onDelete, showCategory = false }) {
-  const category = getCategory(goal.category);
+  const { get } = useAreas();
+  const category = get(goal.category);
   const pct = goalPercent(goal);
   const step = Number(goal.target_value) >= 50 ? 5 : 1;
 

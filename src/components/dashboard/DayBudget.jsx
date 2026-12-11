@@ -47,7 +47,7 @@ export default function DayBudget() {
           const Icon = area.icon;
           const hours = Number(area.hours) || 0;
           return (
-            <li key={area.key} className="flex items-center gap-2 rounded-2xl bg-white/70 px-3 py-2">
+            <li key={area.key} className="flex min-w-0 items-center gap-2 rounded-2xl bg-white/70 px-3 py-2">
               <span
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white"
                 style={{ backgroundColor: area.color }}

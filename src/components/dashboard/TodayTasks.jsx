@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { Check, Plus, Trash2, Sparkles } from "lucide-react";
-import { getCategory } from "@/lib/categories";
+import { useAreas } from "@/lib/AreasContext";
 import CategorySelect from "@/components/CategorySelect";
 import { cn } from "@/lib/utils";
 
 export default function TodayTasks({ tasks = [], onToggle, onAdd, onDelete }) {
+  const { areas, get } = useAreas();
   const [draft, setDraft] = useState("");
-  const [category, setCategory] = useState("life");
+  const [category, setCategory] = useState("");
 
   const submit = (event) => {
     event.preventDefault();
     const title = draft.trim();
     if (!title) return;
-    onAdd?.({ title, category });
+    onAdd?.({ title, category: category || areas[0]?.key });
     setDraft("");
   };
 
@@ -34,7 +35,7 @@ export default function TodayTasks({ tasks = [], onToggle, onAdd, onDelete }) {
           </li>
         )}
         {visible.map((task) => {
-          const cat = getCategory(task.category);
+          const cat = get(task.category);
           const isDone = task.status === "done";
           return (
             <li
@@ -55,13 +56,16 @@ export default function TodayTasks({ tasks = [], onToggle, onAdd, onDelete }) {
               </button>
               <span
                 className={cn(
-                  "flex-1 truncate text-sm font-semibold leading-snug",
+                  "min-w-0 flex-1 truncate text-sm font-semibold leading-snug",
                   isDone && "text-muted-foreground line-through"
                 )}
               >
                 {task.title}
               </span>
-              <span className="chip shrink-0" style={{ backgroundColor: cat.soft, color: cat.ink }}>
+              <span
+                className="chip max-w-[38%] shrink-0 truncate"
+                style={{ backgroundColor: cat.soft, color: cat.ink }}
+              >
                 {cat.label}
               </span>
               <button

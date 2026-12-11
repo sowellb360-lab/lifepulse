@@ -1,12 +1,13 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LayoutGrid, LogOut } from "lucide-react";
-import { CATEGORIES } from "@/lib/categories";
+import { useAreas } from "@/lib/AreasContext";
 import { useAuth } from "@/lib/AuthContext";
 import { cn } from "@/lib/utils";
 
 export default function AppShell({ children }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { user, logout } = useAuth();
+  const { areas } = useAreas();
   const firstName = (user?.full_name || "there").split(" ")[0];
   const initial = (user?.full_name || user?.email || "?").charAt(0).toUpperCase();
 
@@ -60,13 +61,13 @@ export default function AppShell({ children }) {
           <p className="mt-4 px-3 text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground">
             Your areas
           </p>
-          {CATEGORIES.map((category) =>
+          {areas.map((area) =>
             navLink({
               to: "/category/$key",
-              params: { key: category.key },
-              label: category.label,
-              Icon: category.icon,
-              color: category.color,
+              params: { key: area.key },
+              label: area.label,
+              Icon: area.icon,
+              color: area.color,
             })
           )}
         </nav>
@@ -123,26 +124,28 @@ export default function AppShell({ children }) {
           >
             Dashboard
           </Link>
-          {CATEGORIES.map((category) => (
+          {areas.map((area) => (
             <Link
-              key={category.key}
+              key={area.key}
               to="/category/$key"
-              params={{ key: category.key }}
+              params={{ key: area.key }}
               className="chip shrink-0 border-2"
               style={
-                isActive(`/category/${category.key}`)
-                  ? { backgroundColor: category.color, borderColor: category.color, color: "#fff" }
-                  : { backgroundColor: "#fff", borderColor: category.color, color: category.ink }
+                isActive(`/category/${area.key}`)
+                  ? { backgroundColor: area.color, borderColor: area.color, color: "#fff" }
+                  : { backgroundColor: "#fff", borderColor: area.color, color: area.ink }
               }
             >
-              {category.label}
+              {area.label}
             </Link>
           ))}
         </nav>
       </div>
 
-      <main className="md:pl-72">
-        <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 md:px-8 md:pt-10">{children}</div>
+      <main className="min-w-0 md:pl-72">
+        <div className="mx-auto w-full min-w-0 max-w-6xl overflow-x-hidden px-4 pb-16 pt-6 md:px-8 md:pt-10">
+          {children}
+        </div>
       </main>
     </div>
   );

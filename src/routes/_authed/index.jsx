@@ -1,14 +1,16 @@
 import { useMemo } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Flame, Plus } from "lucide-react";
+import { Flame } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
-import { CATEGORIES } from "@/lib/categories";
+import { useAreas } from "@/lib/AreasContext";
 import { bestStreak, dayKey, goalPercent, streak, todayLabel } from "@/lib/habits";
 import { useLifeData } from "@/lib/useLifeData";
 import CategoryCard from "@/components/CategoryCard";
 import TodayTasks from "@/components/dashboard/TodayTasks";
 import HabitStrip from "@/components/dashboard/HabitStrip";
 import GoalsInMotion from "@/components/dashboard/GoalsInMotion";
+import DayBudget from "@/components/dashboard/DayBudget";
+import NewAreaDialog from "@/components/areas/NewAreaDialog";
 
 export const Route = createFileRoute("/_authed/")({
   component: DashboardPage,
@@ -17,11 +19,12 @@ export const Route = createFileRoute("/_authed/")({
 function DashboardPage() {
   const { user } = useAuth();
   const life = useLifeData();
+  const { areas, loading: areasLoading } = useAreas();
 
   const firstName = (user?.full_name || "friend").split(" ")[0];
 
   const statsByCategory = useMemo(() => {
-    return CATEGORIES.reduce((acc, category) => {
+    return areas.reduce((acc, category) => {
       const categoryTasks = life.tasks.filter((t) => t.category === category.key);
       const categoryHabits = life.habits.filter((h) => h.category === category.key);
       const categoryGoals = life.goals.filter((g) => g.category === category.key);
@@ -35,13 +38,13 @@ function DashboardPage() {
       };
       return acc;
     }, {});
-  }, [life.tasks, life.habits, life.goals]);
+  }, [areas, life.tasks, life.habits, life.goals]);
 
   const openToday = life.tasks.filter((t) => t.status !== "done").length;
   const streakDays = bestStreak(life.habits);
   const habitsDoneToday = life.habits.filter((h) => (h.checkins || []).includes(dayKey())).length;
 
-  if (life.loading) {
+  if (life.loading || areasLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="flex items-center gap-3 rounded-3xl bg-white/80 px-6 py-4 shadow-lg">
@@ -67,7 +70,7 @@ function DashboardPage() {
           <p className="mt-2 max-w-md text-sm font-semibold text-muted-foreground">
             {openToday === 0
               ? "Everything is clear. Enjoy the quiet."
-              : `${openToday} things to move today across your five areas.`}
+              : `${openToday} things to move today across your ${areas.length} areas.`}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -81,26 +84,20 @@ function DashboardPage() {
       </header>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((category, index) => (
-          <div key={category.key} className="pop-in" style={{ animationDelay: `${index * 60}ms` }}>
-            <CategoryCard category={category} {...statsByCategory[category.key]} />
+        {areas.map((area, index) => (
+          <div key={area.key} className="pop-in" style={{ animationDelay: `${index * 60}ms` }}>
+            <CategoryCard category={area} {...statsByCategory[area.key]} />
           </div>
         ))}
-        <div className="bubbly-card pop-in flex flex-col items-start justify-between gap-3 border-dashed p-5">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-primary">
-            <Plus className="h-6 w-6" strokeWidth={2.6} />
-          </span>
-          <div>
-            <h3 className="font-heading text-lg font-extrabold leading-tight">Something else?</h3>
-            <p className="mt-1 text-[13px] font-medium text-muted-foreground">
-              Add anything to your day from the list below.
-            </p>
-          </div>
+        <div className="pop-in">
+          <NewAreaDialog />
         </div>
       </section>
 
+      <DayBudget />
+
       <section className="grid items-stretch gap-4 lg:grid-cols-5">
-        <div className="lg:col-span-3">
+        <div className="min-w-0 lg:col-span-3">
           <TodayTasks
             tasks={life.tasks}
             onToggle={life.toggleTask}
@@ -108,7 +105,7 @@ function DashboardPage() {
             onDelete={life.deleteTask}
           />
         </div>
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <HabitStrip habits={life.habits} onToggleDay={life.toggleHabitDay} />
         </div>
       </section>

@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { AuthGateError, requireSignedIn } from "@/components/auth/AuthGate";
 import AppShell from "@/components/AppShell";
+import { AreasProvider } from "@/lib/AreasContext";
 
 export const Route = createFileRoute("/_authed")({
   ssr: false,
@@ -11,8 +12,10 @@ export const Route = createFileRoute("/_authed")({
 
 function AuthedLayout() {
   return (
-    <AppShell>
-      <Outlet />
-    </AppShell>
+    <AreasProvider>
+      <AppShell>
+        <Outlet />
+      </AppShell>
+    </AreasProvider>
   );
 }
