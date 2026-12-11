@@ -9,6 +9,7 @@ export default function GoalForm({ defaultCategory = "", onSubmit, accent = "#7C
   const [target, setTarget] = useState("");
   const [unit, setUnit] = useState("");
   const [category, setCategory] = useState(defaultCategory);
+  const [due, setDue] = useState("");
 
   const submit = (event) => {
     event.preventDefault();
@@ -19,10 +20,12 @@ export default function GoalForm({ defaultCategory = "", onSubmit, accent = "#7C
       category: category || areas[0]?.key,
       target_value: Number(target) || 1,
       unit: unit.trim(),
+      due_date: due || undefined,
     });
     setTitle("");
     setTarget("");
     setUnit("");
+    setDue("");
   };
 
   const inputClass =
@@ -51,6 +54,13 @@ export default function GoalForm({ defaultCategory = "", onSubmit, accent = "#7C
         className={`${inputClass} w-24`}
       />
       <CategorySelect value={category} onChange={setCategory} />
+      <input
+        type="date"
+        value={due}
+        onChange={(event) => setDue(event.target.value)}
+        aria-label="Target date"
+        className={`${inputClass} text-muted-foreground`}
+      />
       <button
         type="submit"
         className="flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg transition-transform hover:scale-105 active:scale-95"

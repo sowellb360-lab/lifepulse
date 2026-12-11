@@ -37,6 +37,10 @@
         "green"
       ],
       "default": "active"
+    },
+    "calendar_event_id": {
+      "type": "string",
+      "description": "Google Calendar event created from this goal's due date"
     }
   },
   "required": [

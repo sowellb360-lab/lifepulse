@@ -45,6 +45,10 @@
     },
     "notes": {
       "type": "string"
+    },
+    "calendar_event_id": {
+      "type": "string",
+      "description": "Google Calendar event created from this task's due date"
     }
   },
   "required": [

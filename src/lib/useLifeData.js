@@ -33,8 +33,14 @@ export function useLifeData() {
     setData((prev) => ({ ...prev, [key]: updater(prev[key]) }));
   }, []);
 
-  const addTask = async ({ title, category = "life", priority = "medium" }) => {
-    const created = await base44.entities.Task.create({ title, category, priority, status: "todo" });
+  const addTask = async ({ title, category = "life", priority = "medium", due_date }) => {
+    const created = await base44.entities.Task.create({
+      title,
+      category,
+      priority,
+      status: "todo",
+      ...(due_date ? { due_date } : {}),
+    });
     patch("tasks", (list) => [created, ...list]);
   };
 

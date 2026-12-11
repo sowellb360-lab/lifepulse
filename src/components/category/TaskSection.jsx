@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Plus, Trash2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { shortDate, isPast } from "@/lib/dates";
 
 const priorityStyle = {
   high: { label: "High", bg: "#FFE3E3", color: "#B42318" },
@@ -11,13 +12,15 @@ const priorityStyle = {
 export default function TaskSection({ category, tasks = [], onAdd, onToggle, onDelete }) {
   const [draft, setDraft] = useState("");
   const [priority, setPriority] = useState("medium");
+  const [due, setDue] = useState("");
 
   const submit = (event) => {
     event.preventDefault();
     const title = draft.trim();
     if (!title) return;
-    onAdd({ title, category: category.key, priority });
+    onAdd({ title, category: category.key, priority, due_date: due || undefined });
     setDraft("");
+    setDue("");
   };
 
   const sorted = [...tasks].sort((a, b) => (a.status === "done") - (b.status === "done"));
@@ -40,6 +43,13 @@ export default function TaskSection({ category, tasks = [], onAdd, onToggle, onD
           <option value="medium">Medium</option>
           <option value="low">Low</option>
         </select>
+        <input
+          type="date"
+          value={due}
+          onChange={(event) => setDue(event.target.value)}
+          aria-label="Due date"
+          className="h-11 rounded-2xl border-2 border-border bg-white px-3 text-sm font-bold text-muted-foreground outline-none transition-colors focus:border-primary"
+        />
         <button
           type="submit"
           className="flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
@@ -84,6 +94,16 @@ export default function TaskSection({ category, tasks = [], onAdd, onToggle, onD
                 >
                   {task.title}
                 </span>
+                {task.due_date && (
+                  <span
+                    className={cn(
+                      "chip shrink-0",
+                      isPast(task.due_date) && !done ? "bg-[#FFE4EA] text-[#8A1230]" : "bg-secondary text-secondary-foreground"
+                    )}
+                  >
+                    {shortDate(task.due_date)}
+                  </span>
+                )}
                 <span className="chip shrink-0" style={{ backgroundColor: p.bg, color: p.color }}>
                   {p.label}
                 </span>

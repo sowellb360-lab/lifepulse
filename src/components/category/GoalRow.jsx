@@ -1,4 +1,5 @@
 import { goalPercent } from "@/lib/habits";
+import { shortDate } from "@/lib/dates";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useAreas } from "@/lib/AreasContext";
 
@@ -13,14 +14,18 @@ export default function GoalRow({ goal, onSetValue, onDelete, showCategory = fal
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-extrabold leading-snug">{goal.title}</p>
-          {showCategory && (
-            <span
-              className="chip mt-1.5"
-              style={{ backgroundColor: category.soft, color: category.ink }}
-            >
-              {category.label}
-            </span>
-          )}
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            {showCategory && (
+              <span className="chip" style={{ backgroundColor: category.soft, color: category.ink }}>
+                {category.label}
+              </span>
+            )}
+            {goal.due_date && (
+              <span className="chip bg-secondary text-secondary-foreground">
+                Due {shortDate(goal.due_date)}
+              </span>
+            )}
+          </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <button
